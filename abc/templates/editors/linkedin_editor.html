@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}LinkedIn Content Editor{% endblock %}
+
+{% block head %}
+<style>
+    /* LinkedIn Professional Theme overrides */
+    body { background-color: #f3f2ef !important; color: #000000 !important; }
+    .main-nav, header { display: none !important; }
+    .container { padding: 0 !important; max-width: 100% !important; margin: 0; }
+    
+    /* LinkedIn Editor Styles */
+    .li-main-content {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #f3f2ef; 
+        padding: 40px;
+    }
+    .li-editor-modal {
+        width: 100%;
+        max-width: 650px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); /* Cleaner shadow */
+        padding: 25px;
+        color: #000000;
+    }
+    .li-header {
+        font-size: 20px;
+        font-weight: 700;
+        color: #0A66C2; /* LinkedIn Blue */
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e0e0e0;
+        margin-bottom: 20px;
+    }
+    .li-input textarea {
+        border: 1px solid #dcdcdc;
+        resize: vertical;
+        min-height: 180px; /* Taller input */
+        padding: 15px;
+        font-size: 16px;
+        color: #000000;
+        background-color: white;
+        border-radius: 4px;
+        transition: border-color 0.2s;
+    }
+    .li-input textarea:focus {
+        border-color: #0A66C2;
+    }
+    .li-action-button {
+        background-color: #0A66C2;
+        color: white;
+        padding: 10px 25px;
+        font-weight: 700;
+        border-radius: 20px; /* Pill shape */
+        margin-top: 20px;
+        transition: background-color 0.2s;
+    }
+    .li-action-button:hover {
+        background-color: #0959a8;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="li-main-content">
+        <div class="li-editor-modal">
+            <div class="li-header">
+                💼 Start a Post on {{ platform }}
+            </div>
+            
+            <form method="POST">
+                <div class="form-group li-input">
+                    <textarea name="content" id="content" placeholder="What do you want to talk about?" class="form-control"></textarea>
+                </div>
+
+                <div style="display: flex; gap: 15px; border-top: 1px solid #e0e0e0; padding-top: 15px; margin-top: 20px;">
+                    <span style="color: #666; font-size: 14px; cursor: pointer;"># Add hashtags</span>
+                    <span style="color: #666; font-size: 14px; cursor: pointer;">@ Tag people</span>
+                    <span style="color: #666; font-size: 14px; cursor: pointer;">📷 Add photo</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="platforms" style="color: #666;">Post as</label>
+                    <select name="platforms" id="platforms" class="form-control" multiple required style="color: #000000; background-color: white;">
+                        {% for acc in accounts %}
+                            <option value="{{ acc.id }}">{{ acc.display_name }} ({{ platform }})</option>
+                        {% else %} 
+                            <option value="" disabled>No {{ platform }} accounts connected.</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <a href="{{ url_for('content_select') }}" class="button button-secondary" style="background-color: #e6e6e6; color: #333; margin-top: 0;">
+                        ← Change Platform
+                    </a>
+                    <button type="submit" class="button li-action-button">
+                        Save Draft
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

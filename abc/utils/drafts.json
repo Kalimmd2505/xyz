@@ -1,0 +1,67 @@
+{
+  "s@g.com": [
+    {
+      "id": "draft_1762986561",
+      "title": "Football Match",
+      "content": "Match: ElClassico\r\nDate: 13/11/2025\r\nTime: 9:00 pm\r\nVenue: Camp Nou",
+      "platforms": [
+        "Instagram"
+      ],
+      "created_at": "2025-11-13T03:59:21.031355Z",
+      "status": "draft"
+    }
+  ],
+  "manitvurs2005@gmail.com": [
+    {
+      "id": "draft_1763077538",
+      "title": "Water",
+      "content": "water is not h20",
+      "platforms": [
+        "Facebook"
+      ],
+      "created_at": "2025-11-14T05:15:38.564784Z",
+      "status": "draft"
+    },
+    {
+      "id": "draft_1763078731",
+      "title": "Earth",
+      "content": "a ball",
+      "platforms": [
+        "Facebook",
+        "LinkedIn"
+      ],
+      "created_at": "2025-11-14T05:35:31.444920Z",
+      "status": "draft"
+    },
+    {
+      "id": "draft_1763079358",
+      "title": "true",
+      "content": "truethat",
+      "platforms": [
+        "Facebook"
+      ],
+      "created_at": "2025-11-14T05:45:58.521908Z",
+      "status": "draft"
+    }
+  ],
+  "okay@g.com": [],
+  "lj@gmail.com": [
+    {
+      "id": "draft_1763288651",
+      "title": "Draft for instagram - TEST",
+      "content": "TEST",
+      "platforms": [
+        ""
+      ],
+      "created_at": "2025-11-16T15:54:11.948722Z",
+      "media": [
+        {
+          "id": "837af6a13ac04650bb81f29c986fc0e5",
+          "original_filename": "WhatsApp_Image_2025-11-13_at_15.01.36_8aed704d.jpg",
+          "filename": "1763308451_WhatsApp_Image_2025-11-13_at_15.01.36_8aed704d.jpg",
+          "url": "uploads/1763308451_WhatsApp_Image_2025-11-13_at_15.01.36_8aed704d.jpg"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Select Content Destination{% endblock %}
+
+{% block content %}
+    <h1>✨ Choose Your Content Editor</h1>
+    <p class="subtitle">Select the platform to start creating a new draft or scheduled post. This launches the platform-specific editor.</p>
+
+    <div style="display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap;">
+        {% for platform_name in platforms %}
+            {% set platform_lower = platform_name|lower %}
+            {% set is_connected = platform_name in connected_platforms %}
+            
+            <a href="{{ url_for('content_editor', platform_name=platform_lower) }}" 
+               class="card platform-card" 
+               style="text-decoration: none; min-width: 250px; text-align: center; border: 2px solid #3a3a3a; padding: 20px;">
+                
+                <h2 style="margin: 0; color: var(--color-text);">
+                    {% if platform_lower == 'instagram' %}📸{% endif %}
+                    {% if platform_lower == 'facebook' %}📘{% endif %}
+                    {% if platform_lower == 'twitter' %}🐦{% endif %}
+                    {{ platform_name }}
+                </h2>
+                <p style="color: #bbb; margin-top: 10px;">
+                    Simulated {{ platform_name }} Editor UI
+                </p>
+                {% if is_connected %}
+                    <span style="color: var(--color-success); font-weight: bold;">(Connected)</span>
+                {% else %}
+                    <span style="color: #ffcc00;">(Not Connected)</span>
+                {% endif %}
+            </a>
+        {% endfor %}
+    </div>
+    
+    <div style="margin-top: 40px;">
+        <a href="{{ url_for('dashboard') }}" class="button button-secondary">← Back to Dashboard</a>
+    </div>
+
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Drafts{% endblock %}
+
+{% block content %}
+    <h1 style="border-left: 4px solid #ffc107; padding-left: 10px;">📝 Your Drafts</h1>
+    
+    <div class="button-group" style="margin-top: 15px;">
+        <a href="{{ url_for('content_select') }}" class="button primary">✨ Create New Draft</a>
+        <a href="{{ url_for('drafts_list') }}" class="button button-secondary">🔄 Refresh Drafts List</a>
+    </div>
+
+    <hr style="margin: 25px 0 35px 0; border-color: #3a3a3a;">
+    
+    {% if drafts %}
+      <div style="display: grid; gap: 25px;"> 
+        {% for d in drafts %}
+          <div class="card draft-card" style="padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                
+                <h3 style="margin: 0; padding-left: 0; border-left: none; font-size: 1.4em; color: var(--color-primary);">
+                    {{ d.title }}
+                </h3>
+                <span class="badge" style="background-color: #3a3a3a; color: #ffc107; padding: 5px 10px; border-radius: 4px; font-weight: 600;">
+                    Draft
+                </span>
+            </div>
+            
+            <p style="color: #aaa; font-size: 0.9em; margin-bottom: 15px;">
+                Created {{ d.created_at | datetime_format }}
+            </p>
+            
+            <div class="draft-body" style="background-color: #2c2c2e; padding: 15px; border-radius: 6px; margin-bottom: 20px;">
+                <div style="display: flex; gap: 15px; align-items: flex-start;">
+                    
+                    {% if d.media and d.media|length > 0 and d.media[0].url %}
+                        <div style="flex-shrink: 0;">
+                            <img src="{{ url_for('static', filename=d.media[0].url) }}" 
+                                 alt="{{ d.title }} Media Preview" 
+                                 style="width: 100px; height: 100px; object-fit: cover; border-radius: 4px; border: 1px solid #555;">
+                        </div>
+                    {% endif %}
+                    
+                    <div style="color: #e0e0e0; font-style: italic; flex-grow: 1;">
+                        {{ d.content if d.content|length < 100 else d.content[:100] + '...' }}
+                        <hr style="border-color: #383838; margin: 10px 0;">
+                        <small style="color: var(--color-primary); font-weight: bold;">
+                            Platforms: {{ d.platforms|join(', ') }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="button-group" style="margin-top: 0; gap: 10px;">
+                
+                <a href="{{ url_for('schedule_post', draft_id=d.id) }}" class="button primary" 
+                   style="background-color: var(--color-success); margin-top: 0; padding: 10px 15px;">
+                    🗓️ Schedule this Draft
+                </a>
+                
+                <form action="{{ url_for('publish_draft', draft_id=d.id) }}" method="POST" style="display: inline;">
+                    <button type="submit" class="button primary" 
+                            style="background-color: var(--color-danger); margin-top: 0; padding: 10px 15px;">
+                        🚀 Publish Now
+                    </button>
+                </form>
+
+                <a href="{{ url_for('content_details', content_type='draft', item_id=d.id) }}" class="button button-secondary" 
+                   style="margin-top: 0; padding: 10px 15px; background-color: #555;">
+                    View Full Details
+                </a>
+                
+                <button class="button delete-draft-btn" data-draft-id="{{ d.id }}"
+                        style="background-color: #777; margin-top: 0; padding: 10px 15px;">
+                    🗑️ Delete
+                </button>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="info">No drafts found. Click **Create New Draft** to start building content!</p>
+    {% endif %}
+
+<script>
+    document.querySelectorAll('.delete-draft-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const draftId = this.getAttribute('data-draft-id');
+            if (confirm(`Are you sure you want to delete Draft ID: ${draftId}? This cannot be undone.`)) {
+                
+                // 1. Send POST request to a new API endpoint for deletion
+                fetch(`/api/drafts/${draftId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                })
+                .then(response => {
+                    if (response.ok) {
+                        flash('Draft deleted successfully.', 'success');
+                        window.location.reload();
+                    } else {
+                        response.json().then(data => {
+                            flash(`Deletion failed: ${data.error || 'Unknown error'}`, 'error');
+                        });
+                    }
+                })
+                .catch(error => {
+                    flash('Network error during deletion.', 'error');
+                });
+            }
+        });
+    });
+
+    // Helper function for display purposes (optional, relies on a global flash)
+    function flash(message, category) {
+        console.log(`[${category.toUpperCase()}] ${message}`);
+        // In a full app, this would dynamically insert an alert element
+        // For now, we rely on the console and the next page load for feedback.
+    }
+</script>
+{% endblock %}

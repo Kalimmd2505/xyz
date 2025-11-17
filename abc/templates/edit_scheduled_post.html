@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Edit Scheduled Post{% endblock %}
+
+{% block content %}
+<h1>✏️ Edit Scheduled Post</h1>
+
+<div class="card" style="padding:16px;">
+  <form id="edit-schedule-form" action="{{ url_for('update_scheduled_post_route', post_id=post.id) }}" method="post" enctype="multipart/form-data">
+    {# No csrf token here. Add CSRFProtect if needed. #}
+
+    <div style="margin-bottom:12px;">
+      <label for="content"><strong>Post Content</strong></label>
+      <textarea id="content" name="content" rows="6" required
+        style="width:100%; padding:10px; border-radius:6px; background:var(--card-bg); border:1px solid #333; color:var(--color-text);">{{ post.content }}</textarea>
+    </div>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <div style="flex:1; min-width:220px;">
+        <label for="platforms"><strong>Post To</strong></label>
+        <select id="platforms" name="platforms" multiple required style="width:100%; padding:8px; border-radius:6px;">
+          {% for acct in connected_accounts %}
+            <option value="{{ acct.id }}" {% if acct.id in post.account_ids %}selected{% endif %}>
+              {{ acct.display_name }} ({{ acct.platform }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div style="flex:1; min-width:220px;">
+        <label for="scheduled_at"><strong>Publish Date & Time</strong></label>
+        <input id="scheduled_at" name="scheduled_at" type="datetime-local" required
+               value="{{ post.scheduled_at_iso if post.scheduled_at_iso is defined else '' }}"
+               style="width:100%; padding:8px; border-radius:6px;">
+        <small style="color:#999;">Local time</small>
+      </div>
+
+      <div style="flex:1; min-width:220px;">
+        <label><strong>Attached Media</strong></label>
+        <div id="media-list" style="margin:8px 0;">
+          {% if post.media %}
+            {% for m in post.media %}
+              <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px;">
+                <a href="{{ url_for('static', filename=m.url) }}" target="_blank">{{ m.original_filename or m.filename }}</a>
+                <label style="font-size:0.9em; color:#ccc;">
+                  <input type="checkbox" name="remove_media" value="{{ m.id }}"> Remove
+                </label>
+              </div>
+            {% endfor %}
+          {% else %}
+            <div style="color:#999;">No media attached.</div>
+          {% endif %}
+        </div>
+
+        <input id="media" name="media" type="file" accept="image/*,video/*" multiple style="width:100%;">
+        <small style="color:#999;">Upload new files to append</small>
+      </div>
+    </div>
+
+    <div style="margin-top:14px; display:flex; gap:8px;">
+      <button class="button primary" type="submit">Save Changes</button>
+      <a href="{{ url_for('scheduled_posts_list') }}" class="button button-secondary">Back to Scheduled</a>
+      <button id="cancel-post" type="button" class="button" style="background:#f66; color:white;">Delete Post</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  // Confirm & send DELETE for cancel-post using the API endpoint
+  document.getElementById('cancel-post').addEventListener('click', function(){
+    if (!confirm('Delete this scheduled post? This cannot be undone.')) return;
+    fetch("{{ url_for('api_delete_scheduled_post', post_id=post.id) }}", { method: 'DELETE' })
+      .then(r => {
+        if (r.ok) {
+          window.location.href = "{{ url_for('scheduled_posts_list') }}";
+        } else {
+          r.json().then(j => alert(j.error || 'Failed to delete'));
+        }
+      }).catch(()=> alert('Network error while deleting.'));
+  });
+</script>
+
+<script src="{{ url_for('static', filename='schedule.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Schedule Post{% endblock %}
+
+{% block content %}
+<h1>🗓️ Schedule a Post</h1>
+
+<div class="card" style="padding:16px;">
+  <form id="schedule-form" action="{{ url_for('scheduled_create_post') }}" method="post" enctype="multipart/form-data">
+    {# Note: CSRF not included here. Add Flask-WTF CSRFProtect if you want tokens. #}
+
+    <div style="margin-bottom:12px;">
+      <label for="content"><strong>Post Content</strong></label>
+      <textarea id="content" name="content" rows="6" placeholder="Write your caption, hashtags, links..." required
+        style="width:100%; padding:10px; border-radius:6px; background:var(--card-bg); border:1px solid #333; color:var(--color-text);">
+        {{ draft.content if draft is defined and draft }}
+      </textarea>
+    </div>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <div style="flex:1; min-width:220px;">
+        <label for="platforms"><strong>Post To</strong></label>
+        <select id="platforms" name="platforms" multiple required style="width:100%; padding:8px; border-radius:6px;">
+          {% if connected_accounts %}
+            {% for acct in connected_accounts %}
+              <option value="{{ acct.id }}">{{ acct.display_name }} ({{ acct.platform }})</option>
+            {% endfor %}
+          {% else %}
+            <option disabled>No connected accounts</option>
+          {% endif %}
+        </select>
+        <small style="color:#999;">Hold Ctrl/Cmd to select multiple</small>
+      </div>
+
+      <div style="flex:1; min-width:220px;">
+        <label for="scheduled_at"><strong>Publish Date & Time</strong></label>
+        <input id="scheduled_at" name="scheduled_at" type="datetime-local" required
+               value="{{ default_schedule_iso if default_schedule_iso is defined else '' }}"
+               style="width:100%; padding:8px; border-radius:6px;">
+        <small style="color:#999;">Local time</small>
+      </div>
+
+      <div style="flex:1; min-width:220px;">
+        <label for="media"><strong>Media (optional)</strong></label>
+        <input id="media" name="media" type="file" accept="image/*,video/*" multiple style="width:100%;">
+        <small style="color:#999;">Images or short videos (optional)</small>
+      </div>
+    </div>
+
+    <div style="margin-top:14px; display:flex; gap:8px;">
+      <button class="button primary" type="submit">Schedule Post</button>
+      <a href="{{ url_for('drafts_list') }}" class="button button-secondary">Save / View Drafts</a>
+      <a href="{{ url_for('scheduled_posts_list') }}" class="button">View Scheduled</a>
+    </div>
+  </form>
+</div>
+
+<script src="{{ url_for('static', filename='schedule.js') }}"></script>
+{% endblock %}

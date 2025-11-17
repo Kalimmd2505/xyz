@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}🔥 Trending Posts{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h1 style="border-left:4px solid #00bcd4; padding-left:10px; margin-bottom:10px;">
+    🔥 Trending Posts
+  </h1>
+  <p class="subtitle">Top performing posts with engagement rate (likes + comments) ÷ reach × 100.</p>
+
+  <hr style="opacity:0.2; margin-bottom:18px;">
+
+  {% if posts and posts|length > 0 %}
+    <div style="display:flex; flex-wrap:wrap; gap:18px;">
+      {% for p in posts %}
+        <div class="card" style="min-width:280px; flex:1 1 300px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <h4 style="margin:0;">{{ p.platform }} — <small style="color:#bbb;">{{ p.post_identifier }}</small></h4>
+            </div>
+            <div style="text-align:right; font-size:0.95rem; color:#777;">
+              <div><strong>{{ p.likes }}</strong> likes</div>
+              <div><strong>{{ p.comments }}</strong> comments</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div style="font-size:0.95rem; color:#666;">Reach: <strong>{{ p.reach }}</strong></div>
+            <div style="margin-top:8px; font-size:1.06rem; font-weight:700;">
+              Engagement Rate:
+              <span style="color:#00bcd4;">{{ p.engagement_rate }}%</span>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <a href="{{ url_for('analytics_post_details', post_id=p.post_identifier) }}" class="button primary w-100">
+              View Analytics →
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card" style="padding:14px;">
+      <p>No trending posts found. Try again later or add mock data to your analytics list.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

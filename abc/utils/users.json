@@ -1,0 +1,22 @@
+{
+    "jawwaadsheriff@gmail.com": {
+        "password": "12345678",
+        "name": "Jaw",
+        "role": "Creator"
+    },
+    "kalim@q.com": {
+        "password": "kalimmd",
+        "name": "Kalim Md",
+        "role": "Admin"
+    },
+    "intern@gmail.com": {
+        "password": "intern123",
+        "name": "intern",
+        "role": "Admin"
+    },
+    "student@gmail.com": {
+        "password": "student123",
+        "name": "student",
+        "role": "Admin"
+    }
+}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Post Analytics Details{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <a href="{{ url_for('analytics_dashboard') }}" class="btn btn-secondary mb-3">
+        ← Back to Analytics Dashboard
+    </a>
+
+    <h1 class="mb-3">📌 Post Analytics Details</h1>
+    <p class="subtitle">
+        View full performance metrics for the selected post.
+    </p>
+
+    <!-- MAIN CARD -->
+    <div class="card shadow-sm p-4 mt-4">
+
+        <!-- HEADER -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4">{{ post.post_identifier }}</h2>
+            <span class="badge bg-primary">{{ post.platform }}</span>
+        </div>
+
+        <!-- CONTENT SUMMARY -->
+        <p class="lead mb-4">
+            {{ post.summary }}
+        </p>
+
+        <div class="row g-4">
+
+            <!-- IMAGE -->
+            <div class="col-md-6 text-center">
+                <img src="{{ post.media_url }}" alt="Post Media"
+                     class="img-fluid rounded"
+                     style="max-height: 350px; object-fit: cover;">
+            </div>
+
+            <!-- METRICS -->
+            <div class="col-md-6">
+
+                <h4 class="mb-3">📊 Performance Metrics</h4>
+
+                <ul class="list-group shadow-sm">
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>Date Posted</strong>
+                        <span>{{ post.date }}</span>
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>Total Likes</strong>
+                        <span>{{ post.metrics.likes | format_number }}</span>
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>Total Comments</strong>
+                        <span>{{ post.metrics.comments | format_number }}</span>
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>Total Shares</strong>
+                        <span>{{ post.metrics.shares | format_number }}</span>
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>Total Reach</strong>
+                        <span>{{ post.metrics.reach | format_number }}</span>
+                    </li>
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                        <strong>Engagement Rate</strong>
+                        <span class="text-primary fw-bold">
+                            {{ post.metrics.engagement_rate }}%
+                        </span>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

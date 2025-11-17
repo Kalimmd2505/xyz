@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Registration{% endblock %}
+
+{% block content %}
+    <h1>📝 User Registration</h1>
+    <p class="caption">Registering as <strong>Admin</strong> grants full access, while <strong>User</strong> grants the default 'Creator' role.</p>
+
+    <form method="POST" action="{{ url_for('register') }}">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="role_choice">Register as:</label>
+        <select id="role_choice" name="role_choice">
+            <option value="Creator">User (Creator)</option>
+            <option value="Admin">Admin</option>
+        </select>
+
+        <label for="password">Password (Min 6 chars)</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="confirm_password">Confirm Password</label>
+        <input type="password" id="confirm_password" name="confirm_password" required>
+
+        <button type="submit" class="primary">Register</button>
+    </form>
+    
+    <hr style="margin: 30px 0;">
+    <a href="{{ url_for('login') }}" class="button button-secondary">Already have an account? Login</a>
+{% endblock %}

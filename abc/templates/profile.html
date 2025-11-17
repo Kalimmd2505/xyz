@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Profile Update{% endblock %}
+
+{% block content %}
+    <h1>👤 Update Profile</h1>
+    <h2>Editing profile for: {{ user_email }}</h2>
+    
+    <form method="POST" action="{{ url_for('profile') }}">
+        <label for="new_name">Full Name</label>
+        <input type="text" id="new_name" name="new_name" value="{{ user_name }}" max_chars=50 required>
+
+        <p class="caption">Your current role: <strong>{{ user_role }}</strong></p>
+        
+        <div class="columns">
+            <button type="submit" class="primary">Save Changes</button>
+            <a href="{{ url_for('dashboard') }}" class="button button-secondary">Cancel</a>
+        </div>
+    </form>
+{% endblock %}

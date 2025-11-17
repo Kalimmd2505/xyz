@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Multi-Account Linking{% endblock %}
+
+{% block content %}
+    <h1>🧩 Multi-Account Linking (US-205)</h1>
+    <p class="info">Paste multiple account IDs (comma separated) to link them in one operation.</p>
+
+    <form method="POST" action="{{ url_for('multi_account_linking') }}">
+        <label for="platform">Platform</label>
+        <select id="platform" name="platform">
+            {% for p in platforms %}
+                <option value="{{ p }}">{{ p }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="bulk">Account IDs (comma separated)</label>
+        <textarea id="bulk" name="bulk" placeholder="id1, id2, id3" rows="4"></textarea>
+
+        <button type="submit" class="primary">Link Accounts</button>
+    </form>
+
+    <hr style="margin: 30px 0;">
+    <a href="{{ url_for('dashboard') }}" class="button button-secondary">Back to Dashboard</a>
+{% endblock %}

@@ -1,0 +1,160 @@
+{
+  "manitvurs2005@gmail.com": [
+    {
+      "id": "sch_1763080650_3585ef",
+      "content": "Water is thereeeeeeeeeee",
+      "account_ids": [
+        ""
+      ],
+      "account_names": [
+        ""
+      ],
+      "scheduled_at": "2025-11-15T14:35:00",
+      "status": "Scheduled",
+      "media": [
+        {
+          "id": "93cc3c69a09e4f2bad5bf9242cababdb",
+          "original_filename": "stacked_result.png",
+          "filename": "16b4f03d38484d71857fd6e1bf8c11e9.png",
+          "url": "uploads/16b4f03d38484d71857fd6e1bf8c11e9.png"
+        }
+      ],
+      "media_preview": "uploads/16b4f03d38484d71857fd6e1bf8c11e9.png",
+      "created_at": "2025-11-14T06:07:30.360491"
+    }
+  ],
+  "okay@g.com": [
+    {
+      "id": "sch_1763256955_07ca0e",
+      "content": "good",
+      "account_ids": [
+        ""
+      ],
+      "account_names": [
+        ""
+      ],
+      "scheduled_at": "2025-11-16T13:35:00",
+      "status": "Scheduled",
+      "failed_reason": null,
+      "media": [],
+      "media_preview": null,
+      "created_at": "2025-11-16T07:05:55.690885"
+    },
+    {
+      "id": "sch_1763260037_d9bf47",
+      "content": "great",
+      "account_ids": [
+        "",
+        "",
+        ""
+      ],
+      "account_names": [
+        "",
+        "",
+        ""
+      ],
+      "scheduled_at": "2025-11-16T14:26:00",
+      "status": "Scheduled",
+      "failed_reason": null,
+      "media": [],
+      "media_preview": null,
+      "created_at": "2025-11-16T07:57:17.707650"
+    }
+  ],
+  "lj@gmail.com": [
+    {
+      "id": "sch_1763280398_282acd",
+      "content": "HI TESTING",
+      "account_ids": [
+        ""
+      ],
+      "account_names": [
+        ""
+      ],
+      "scheduled_at": "2025-11-16T20:06:00",
+      "status": "Scheduled",
+      "failed_reason": null,
+      "media": [
+        {
+          "id": "b77840fb89e446f3b5a9e91448758cac",
+          "original_filename": "WhatsApp_Image_2025-11-13_at_15.01.36_8aed704d.jpg",
+          "filename": "1763300198_WhatsApp_Image_2025-11-13_at_15.01.36_8aed704d.jpg",
+          "url": "uploads/1763300198_WhatsApp_Image_2025-11-13_at_15.01.36_8aed704d.jpg"
+        }
+      ],
+      "media_preview": "uploads/1763300198_WhatsApp_Image_2025-11-13_at_15.01.36_8aed704d.jpg",
+      "created_at": "2025-11-16T13:36:38.433143"
+    },
+    {
+      "id": "sch_1763286400_86e080",
+      "content": "SKY!!!!!!",
+      "account_ids": [
+        ""
+      ],
+      "account_names": [
+        ""
+      ],
+      "scheduled_at": "2025-11-16T21:46:00",
+      "status": "Scheduled",
+      "failed_reason": null,
+      "media": [],
+      "media_preview": null,
+      "created_at": "2025-11-16T15:16:40.441972"
+    },
+    {
+      "id": "sch_1763287200_10c583",
+      "content": "SKY!!!!!!",
+      "account_ids": [
+        ""
+      ],
+      "account_names": [
+        ""
+      ],
+      "scheduled_at": "2025-11-16T21:59:00",
+      "status": "Scheduled",
+      "failed_reason": null,
+      "media": [],
+      "media_preview": null,
+      "created_at": "2025-11-16T15:30:00.324709"
+    },
+    {
+      "id": "sch_1763288688_88da97",
+      "content": "TEST\r\n      !",
+      "account_ids": [
+        ""
+      ],
+      "account_names": [
+        ""
+      ],
+      "scheduled_at": "2025-11-18T22:25:00",
+      "status": "Scheduled",
+      "failed_reason": null,
+      "media": [
+        {
+          "id": "d752329d27cf48f3852dec2c630a26ee",
+          "original_filename": "WhatsApp_Image_2025-11-13_at_15.01.36_8aed704d.jpg",
+          "filename": "1763308488_WhatsApp_Image_2025-11-13_at_15.01.36_8aed704d.jpg",
+          "url": "uploads/1763308488_WhatsApp_Image_2025-11-13_at_15.01.36_8aed704d.jpg"
+        }
+      ],
+      "media_preview": "uploads/1763308488_WhatsApp_Image_2025-11-13_at_15.01.36_8aed704d.jpg",
+      "created_at": "2025-11-16T15:54:48.444677"
+    },
+    {
+      "id": "sch_1763289500_9175d3",
+      "content": "TEST",
+      "account_ids": [
+        ""
+      ],
+      "account_names": [
+        ""
+      ],
+      "scheduled_at": "2025-11-16T22:38:00",
+      "status": "Scheduled",
+      "failed_reason": null,
+      "media": [],
+      "media_preview": null,
+      "created_at": "2025-11-16T16:08:20.327168"
+    }
+  ]
+}

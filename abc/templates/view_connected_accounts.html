@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}View Connected Accounts{% endblock %}
+
+{% block content %}
+    <h1>📂 Connected Accounts (US-203)</h1>
+    
+    {% if not accounts %}
+        <p class="info">No connected accounts found. Connect one now!</p>
+    {% else %}
+        {% for a in accounts %}
+            <div class="account-card">
+                <div>
+                    <strong>{{ a.display_name or a.account_id }}</strong> 
+                    <p class="caption">Platform: {{ a.platform }} | Account ID: {{ a.account_id }}</p>
+                </div>
+                
+                <form method="POST" action="{{ url_for('disconnect_account_route', account_id=a.account_id) }}" style="margin: 0;">
+                    <button type="submit" class="button" style="background-color: #e74c3c; color: white; margin-top: 0;">Disconnect</button>
+                </form>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <hr style="margin: 30px 0;">
+    <a href="{{ url_for('dashboard') }}" class="button button-secondary">Back to Dashboard</a>
+{% endblock %}

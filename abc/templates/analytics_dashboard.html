@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">📊 Analytics Dashboard</h1>
+    <p class="subtitle">Performance metrics filtered by platform and time.</p>
+
+    <!-- FILTERS CARD -->
+    <div class="card p-3 mb-4 shadow-sm">
+        <h2 class="h5" style="margin-top: 0;">Data Filters</h2>
+
+        <form method="GET" action="{{ url_for('analytics_dashboard') }}" class="row g-3">
+            
+            <div class="col-md-4">
+                <label for="platform_id" class="form-label">Filter by Platform (US-403)</label>
+                <select name="platform_id" id="platform_id" class="form-select">
+                    <option value="">All Platforms</option>
+                    {% for platform in platforms_list %}
+                        <option value="{{ platform.platform_id }}"
+                            {% if platform.platform_id|string == selected_platform_id|string %}selected{% endif %}>
+                            {{ platform.platform_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="col-md-3">
+                <label for="start_date" class="form-label">Start Date (US-404)</label>
+                <input type="date" name="start_date" id="start_date" class="form-control"
+                       value="{{ selected_start_date or '' }}">
+            </div>
+            
+            <div class="col-md-3">
+                <label for="end_date" class="form-label">End Date (US-404)</label>
+                <input type="date" name="end_date" id="end_date" class="form-control"
+                       value="{{ selected_end_date or '' }}">
+            </div>
+            
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="button primary w-100">Apply Filters</button>
+            </div>
+        </form>
+
+        <!-- EXPORT BUTTONS (US-405) -->
+        <div class="mt-4 d-flex gap-3">
+
+            <!-- Export CSV Button -->
+            <a href="{{ url_for('export_analytics_csv') }}"
+               class="button primary"
+               style="background:#00bcd4; padding:10px 18px; border-radius:8px; color:#fff; text-decoration:none; font-weight:600;">
+               ⬇ Export CSV
+            </a>
+
+            <!-- Export PDF Button -->
+            <a href="{{ url_for('export_analytics_pdf') }}"
+               class="button primary"
+               style="background:#e53935; padding:10px 18px; border-radius:8px; color:#fff; text-decoration:none; font-weight:600;">
+               ⬇ Export PDF
+            </a>
+
+        </div>
+
+    </div>
+
+    <hr style="margin: 20px 0;">
+
+    <!-- SUMMARY METRICS -->
+    <h2 class="h4">Summary Engagement Metrics (US-401)</h2>
+    <div class="row mb-5" style="display: flex; gap: 20px; flex-wrap: wrap;">
+        
+        <div class="col-md-4 card stat-card bg-info" style="flex: 1; min-width: 200px;">
+            <div class="card-body">
+                <h5 class="card-title">Total Posts Tracked</h5>
+                <p class="card-text h1">{{ overall_metrics.total_posts | default(0) }}</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 card stat-card bg-success" style="flex: 1; min-width: 200px;">
+            <div class="card-body">
+                <h5 class="card-title">Total Likes</h5>
+                <p class="card-text h1">{{ overall_metrics.total_likes | default(0) | format_number }}</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 card stat-card bg-warning" style="flex: 1; min-width: 200px;">
+            <div class="card-body">
+                <h5 class="card-title">Total Comments</h5>
+                <p class="card-text h1">{{ overall_metrics.total_comments | default(0) | format_number }}</p>
+            </div>
+        </div>
+    </div>
+
+    <hr style="margin: 20px 0;">
+
+    <!-- POSTWISE BREAKDOWN -->
+    <h2 class="h4">Post-Wise Performance Breakdown (US-402)</h2>
+
+    {% if post_analytics %}
+    <div class="table-responsive card p-3">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Post Identifier</th>
+                    <th>Platform</th>
+                    <th>Date</th>
+                    <th style="text-align: right;">Likes</th>
+                    <th style="text-align: right;">Comments</th>
+                    <th style="text-align: right;">Engagement Rate</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                {% for post in post_analytics %}
+                {% set total_eng = post.likes_count + post.comments_count %}
+                {% set reach = 15000 %}
+                {% set er = ((total_eng / reach) * 100) | round(2) %}
+
+                <tr>
+                    <td>
+                        <a href="{{ url_for('analytics_post_details', post_id=post.post_identifier) }}"
+                           title="View detailed analytics for {{ post.post_identifier }}">
+                            {{ post.post_identifier }}
+                        </a>
+                    </td>
+
+                    <td>
+                        <span class="badge badge-platform">{{ post.platform_name }}</span>
+                    </td>
+
+                    <td>{{ post.post_date }}</td>
+
+                    <td style="text-align: right;">{{ post.likes_count | format_number }}</td>
+                    <td style="text-align: right;">{{ post.comments_count | format_number }}</td>
+
+                    <td style="text-align: right; font-weight: bold; color: var(--color-primary);">
+                        {{ er }}%
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+    <div class="alert alert-info">
+        No posts found for the current filter settings.
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

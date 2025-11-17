@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Role Management{% endblock %}
+
+{% block content %}
+    <h1>🔒 Role Management - Admin Only</h1>
+    <h2>Manage User Roles and Permissions</h2>
+    
+    {% if editable_users %}
+        
+        <form method="POST" action="{{ url_for('role_management') }}" style="margin-bottom: 25px;">
+            <h3>Select User to Modify</h3>
+            
+            <label for="selected_email">User Email (Current Role)</label>
+            <select id="selected_email" name="selected_email" required onchange="this.form.submit()">
+                <option value="">-- Select User --</option>
+                {% for user in editable_users %}
+                    <option value="{{ user.email }}" {% if user.email == selected_email %}selected{% endif %}>
+                        {{ user.email }} (Current: {{ user.role }})
+                    </option>
+                {% endfor %}
+            </select>
+        </form>
+        
+        {% if selected_email and current_role_for_selection %}
+            <div class="info">
+                Current Role for <strong>{{ selected_email }}</strong>: <strong>{{ current_role_for_selection }}</strong>
+            </div>
+            <form method="POST" action="{{ url_for('role_management') }}">
+                <input type="hidden" name="action" value="update_role">
+                <input type="hidden" name="user_email_to_update" value="{{ selected_email }}">
+                
+                <label for="new_role">Select New Role</label>
+                <select id="new_role" name="new_role" required>
+                    {% for role in valid_roles %}
+                        <option value="{{ role }}" {% if role == current_role_for_selection %}selected{% endif %}>{{ role }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" class="primary">Update Role</button>
+            </form>
+        {% endif %}
+        
+    {% else %}
+        <p class="info">No other users found to manage.</p>
+    {% endif %}
+    
+    <hr style="margin: 30px 0;">
+    
+    <h3>All Users List</h3>
+    {% if user_list %}
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in user_list %}
+                <tr>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.name }}</td>
+                    <td><strong>{{ user.role }}</strong></td>
+                    <td>{% if user.email == current_email %} <span style="color: #007bff; font-weight: bold;">(You)</span> {% else %} Active {% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No users found in the database.</p>
+    {% endif %}
+
+    <hr style="margin: 30px 0;">
+    <a href="{{ url_for('dashboard') }}" class="button button-secondary">Back to Dashboard</a>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Facebook Content Editor{% endblock %}
+
+{% block head %}
+<style>
+    /* Facebook professional UI overrides */
+    body { background-color: #f0f2f5 !important; color: #1c1e21 !important; }
+    .main-nav, header { display: none !important; }
+    .container { padding: 0 !important; max-width: 100% !important; margin: 0; }
+    
+    .fb-main-content {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #f0f2f5; 
+        padding: 40px;
+    }
+    .fb-editor-modal {
+        width: 100%;
+        max-width: 500px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Softer, deeper shadow */
+        padding: 20px;
+        color: #1c1e21;
+        font-family: inherit;
+    }
+    .fb-header {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1c1e21;
+        text-align: center;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #ddd;
+        margin-bottom: 20px;
+    }
+    .fb-input textarea {
+        border: none !important;
+        resize: none;
+        min-height: 150px;
+        padding: 10px 0; /* Adjusted padding */
+        font-size: 16px;
+        color: #1c1e21;
+        background-color: white;
+        width: 100%;
+    }
+    .fb-input textarea:focus {
+        box-shadow: none;
+    }
+    .fb-user-info {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        font-size: 14px;
+    }
+    .fb-user-info strong {
+        color: #1c1e21;
+        margin-right: 10px;
+    }
+    .fb-action-button {
+        width: 100%;
+        background-color: #1877F2;
+        color: white;
+        font-weight: 700;
+        padding: 10px;
+        border-radius: 6px;
+        margin-top: 20px;
+        transition: background-color 0.2s;
+    }
+    .fb-action-button:hover {
+        background-color: #166fe5;
+    }
+    /* Custom styling for inputs within the modal */
+    .fb-editor-modal .form-control {
+        border: 1px solid #ddd;
+        background-color: #f0f2f5;
+        color: #1c1e21;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="fb-main-content">
+        <div class="fb-editor-modal">
+            <div class="fb-header">
+                📘 Create Post
+            </div>
+            
+            <div class="fb-user-info">
+                <strong>{{ session.get('user_name') }}</strong> (as {{ platform }})
+            </div>
+
+            <form method="POST">
+                
+                <div class="form-group fb-input">
+                    <textarea name="content" placeholder="What's on your mind, {{ session.get('user_name') }}?" class="form-control"></textarea>
+                </div>
+
+                <div style="border: 1px solid #ddd; border-radius: 6px; padding: 10px; margin-top: 15px;">
+                    <label for="media-upload" style="color: #1877F2; margin-top: 0;">Add Photo/Video</label>
+                    <input type="file" name="media" id="media-upload" class="form-control" style="background-color: transparent;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="platforms" style="color: #606770;">Post to Connected Accounts</label>
+                    <select name="platforms" id="platforms" class="form-control" multiple required>
+                        {% for acc in accounts %}
+                            <option value="{{ acc.id }}">{{ acc.display_name }} ({{ platform }})</option>
+                        {% else %} 
+                            <option value="" disabled>No {{ platform }} accounts connected.</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <button type="submit" class="button fb-action-button">
+                    Save Draft
+                </button>
+            </form>
+
+            <a href="{{ url_for('content_select') }}" class="button button-secondary" style="margin-top: 15px; width: 100%; text-align: center; background-color: #e4e6eb; color: #444;">
+                ← Back to Selection
+            </a>
+        </div>
+    </div>
+{% endblock %}

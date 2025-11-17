@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Scheduled Posts{% endblock %}
+
+{% block content %}
+
+<h1 style="border-left: 4px solid #00bcd4; padding-left: 10px;">📅 Scheduled Posts</h1>
+
+<div class="button-group" style="margin-bottom:12px;">
+    <a href="{{ url_for('schedule_post') }}" class="button primary">+ Schedule New Post</a>
+    <a href="{{ url_for('drafts_list') }}" class="button button-secondary">📝 Drafts List</a>
+</div>
+
+<hr style="margin: 25px 0; border-color: #3a3a3a;">
+
+
+{# -----------------------------
+   🔥 FIXED: Use "posts" not "scheduled_posts"
+   Your backend: return render_template(... posts=posts)
+   ----------------------------- #}
+{% if posts and posts|length > 0 %}
+
+  <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:12px;">
+
+    {% for p in posts %}
+      <div class="card" style="padding:12px;">
+
+        <div style="display:flex; justify-content:space-between; gap:10px;">
+
+          <div style="flex:1;">
+            <strong style="display:block;">{{ p.summary }}</strong>
+            <div style="color:#999; margin-top:6px; font-size:0.95em;">
+              To: {{ p.account_names | join(', ') }}
+            </div>
+          </div>
+
+          <div style="text-align:right; min-width:120px;">
+            <div style="font-weight:700;">{{ p.scheduled_at_local }}</div>
+            <div style="color:#999; font-size:0.85em;">{{ p.status }}</div>
+          </div>
+
+        </div>
+
+        {% if p.media_preview %}
+          <div style="margin-top:10px;">
+            <img src="{{ url_for('static', filename=p.media_preview) }}" 
+                 alt="preview" 
+                 style="max-width:160px; border-radius:6px;">
+          </div>
+        {% endif %}
+
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+
+          <!-- Edit -->
+          <a href="{{ url_for('edit_scheduled_post', post_id=p.id) }}" 
+             class="button button-secondary" 
+             style="margin-top:0;">
+            Edit
+          </a>
+
+          <!-- Retry (only if failed) -->
+          {% if p.status == "Failed" %}
+            <form action="{{ url_for('retry_failed_post', post_id=p.id) }}" 
+                  method="POST" 
+                  style="display:inline;">
+              <button class="button primary" 
+                      style="margin-top:0; background-color: var(--color-danger);">
+                🔄 Retry
+              </button>
+            </form>
+          {% endif %}
+
+          <!-- Delete -->
+          <button class="button delete-btn" 
+                  data-post-id="{{ p.id }}" 
+                  style="margin-top:0;">
+            Delete
+          </button>
+
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <script src="{{ url_for('static', filename='schedule.js') }}"></script>
+
+  <script>
+    // DELETE HANDLERS
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const id = btn.getAttribute('data-post-id');
+        if (!confirm('Delete scheduled post?')) return;
+
+        fetch(`/api/scheduled/${id}`, { method: "DELETE" })
+        .then(res => {
+          if (res.status === 204) {
+            location.reload();
+          } else {
+            alert("Failed to delete post");
+          }
+        })
+      });
+    });
+  </script>
+
+{% else %}
+
+  <div class="card" style="padding:12px;">
+    <p>No scheduled posts yet. Click <b>Schedule New Post</b> above to create one.</p>
+  </div>
+
+{% endif %}
+
+{% endblock %}

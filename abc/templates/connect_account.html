@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Connect Account{% endblock %}
+
+{% block content %}
+    <h1>🔗 Connect Social Account (US-201)</h1>
+    <p class="info">Mock connector — enter platform and account id to simulate connecting an account.</p>
+    
+    <form method="POST" action="{{ url_for('connect_account') }}">
+        <label for="platform">Platform</label>
+        <select id="platform" name="platform">
+            {% for p in platforms %}
+                <option value="{{ p }}">{{ p }}</option>
+            {% endfor %}
+        </select>
+        
+        <label for="account_id">Account ID / Handle</label>
+        <input type="text" id="account_id" name="account_id" placeholder="Unique account identifier" required>
+        
+        <label for="display_name">Display name (optional)</label>
+        <input type="text" id="display_name" name="display_name">
+        
+        <button type="submit" class="primary">Connect</button>
+    </form>
+
+    <hr style="margin: 30px 0;">
+    <a href="{{ url_for('dashboard') }}" class="button button-secondary">Back to Dashboard</a>
+{% endblock %}

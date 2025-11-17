@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Create Draft{% endblock %}
+
+{% block content %}
+    <h2>✨ Create Draft Post</h2>
+    <form method="post" action="{{ url_for('drafts_new') }}" class="card">
+        <label>Title<br><input name="title" required></label><br>
+        <label>Content<br><textarea name="content" rows="6" required></textarea></label><br>
+        
+        <label style="margin-top: 15px; display: block;">Platforms</label>
+        <div style="border: 1px solid #333; padding: 10px; border-radius: 5px;">
+            {% for p in platforms %}
+              <label style="display: block; margin-bottom: 5px;">
+                <input type="checkbox" name="platforms" value="{{p}}"> {{p}}
+              </label>
+            {% endfor %}
+        </div>
+
+        <button type="submit" class="button primary" style="margin-top: 20px;">💾 Save Draft</button>
+    </form>
+    <p style="margin-top: 15px;"><a href="{{ url_for('drafts_list') }}">⬅️ Back to drafts</a></p>
+{% endblock %}

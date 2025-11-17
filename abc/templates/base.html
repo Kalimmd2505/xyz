@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMMS - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    {% block head %}{% endblock %} 
+
+    <style>
+        body { 
+            background: linear-gradient(135deg, #121212, #1e1e1e); 
+            min-height: 100vh;
+        }
+        
+        /* --- Dropdown Styles --- */
+        .dropdown-container {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            z-index: 100;
+        }
+        
+        .dropdown-button {
+            background-color: transparent;
+            color: var(--color-text);
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            transition: border-color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .dropdown-button:hover {
+            border-color: var(--color-primary);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%; 
+            background-color: #2c2c2e;
+            min-width: 180px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.8);
+            border-radius: 5px;
+            padding: 10px 0;
+            margin-top: 5px;
+            border: 1px solid #3a3a3a;
+            z-index: 1000; 
+        }
+
+        .dropdown-content a {
+            color: var(--color-text);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-weight: 400;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--color-primary);
+            color: var(--color-bg);
+        }
+        
+        .dropdown-container:hover .dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background-color: #3a3a3a;
+            margin: 5px 0;
+        }
+
+        .profile-icon::before {
+            content: "👤"; 
+            margin-right: 8px;
+        }
+        
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links a:hover {
+            background-color: #3a3a3a;
+        }
+
+        header {
+            padding: 10px 25px;
+        }
+
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}" style="color: var(--color-primary); font-weight: 700;">SMMS</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                
+                {% if session.get('user_email') %}
+                    <a href="{{ url_for('drafts_list') }}">Drafts</a>
+                    <a href="{{ url_for('scheduled_posts_list') }}">Schedule</a>
+                    <a href="{{ url_for('published_posts') }}">Published</a>
+
+                    {% set user_role = session.get('user_role') %}
+                    {% if user_role in ['Admin', 'Analyst', 'Creator'] %}
+                        <a href="{{ url_for('analytics_dashboard') }}">📊 Analytics</a>
+
+                        <!-- ⭐ ADDED TRENDING PAGE LINK ⭐ -->
+                        <a href="{{ url_for('trending_posts_page') }}">🔥 Trending</a>
+                    {% endif %}
+                    
+                    {% if user_role == 'Admin' %}
+                        <a href="{{ url_for('role_management') }}">👥 Role Mgmt</a>
+                    {% endif %}
+                {% endif %}
+            </div>
+            
+            <div class="nav-auth">
+                {% if session.get('user_email') %}
+                    <div class="dropdown-container">
+                        <div class="dropdown-button profile-icon">
+                            {{ session.get('user_name') }}
+                            <span style="margin-left: 8px;">▼</span>
+                        </div>
+                        
+                        <div class="dropdown-content">
+                            <span style="padding: 10px 16px; color: #aaa; font-size: 0.9em; border-bottom: 1px solid #3a3a3a; display: block;">
+                                Signed in as: <br><strong>{{ session.get('user_role') }}</strong>
+                            </span>
+                            
+                            <a href="{{ url_for('profile') }}">⚙️ Edit Profile Details</a>
+                            <a href="{{ url_for('forgot_password') }}">🔑 Change Password</a>
+                            
+                            <div class="dropdown-divider"></div>
+
+                            <a href="{{ url_for('logout') }}" style="color: var(--color-danger); font-weight: 700;">
+                                👋 Logout
+                            </a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('register') }}">Register</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flashes">
+                {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message | safe }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p style="text-align: center; color: #555; font-size: 0.8em; margin-top: 50px;">
+            &copy; 2025 SMMS - Social Media Management System
+        </p>
+    </footer>
+</body>
+</html>

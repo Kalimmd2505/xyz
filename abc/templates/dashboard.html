@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1>📊 SMMS Dashboard ({{ user_role }} View)</h1>
+
+    {% set is_admin = user_role == 'Admin' %}
+    {% set is_analyst_or_admin = user_role in ['Admin', 'Analyst'] %}
+    
+    <hr style="margin: 20px 0; border-color: #2b2b2b;">
+
+    <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
+        <!-- LEFT SIDE -->
+        <div style="flex:1; min-width:260px;">
+            <h2 style="margin:0 0 6px 0;">Welcome, {{ user_name }}!</h2>
+            <h4 style="margin:0 0 10px 0; color:#bbb;">
+                Your Role: <strong>{{ user_role }}</strong>
+            </h4>
+
+            {% if is_admin %}
+                <p class="info">
+                    As an <strong>Admin</strong>, you have full control over user roles and system setup.
+                    Use the <strong>top navigation</strong> for content and analytics.
+                </p>
+            {% elif user_role == "Creator" %}
+                <p class="info">
+                    As a <strong>Creator</strong>, your primary focus is content creation.
+                    Use <strong>Drafts</strong> and <strong>Schedule</strong> from the navigation.
+                </p>
+            {% elif user_role == "Analyst" %}
+                <p class="info">
+                    As an <strong>Analyst</strong>, your focus is reporting.
+                    Access detailed reports using the <strong>Analytics</strong> menu.
+                </p>
+            {% else %}
+                <p class="info">Welcome to SMMS — use the navigation bar to access tools.</p>
+            {% endif %}
+            
+            {% if is_analyst_or_admin %}
+                <div style="margin-top: 20px;">
+                    <a href="{{ url_for('analytics_dashboard') }}" class="button primary">
+                        📈 Go to Analytics Dashboard
+                    </a>
+                </div>
+            {% endif %}
+
+        </div>
+
+        <!-- RIGHT SIDE STATUS CARD -->
+        <div style="min-width:260px;">
+            <div class="card" style="padding:12px;">
+                <div style="display:flex; gap:8px; align-items:center; justify-content:space-between;">
+                    <div>
+                        <div style="font-size:0.9em; color:#aaa;">Quick Status</div>
+                        <div style="font-weight:700; font-size:1.1em;">Content Counts</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <small style="color:#999;">Account</small><br>
+                        <strong style="font-size:1em;">{{ user_name }}</strong>
+                    </div>
+                </div>
+
+                <div style="margin-top:12px; padding-top: 12px; border-top: 1px solid #3a3a3a; display:flex; gap:15px;">
+                    <div style="text-align:center;">
+                        <div style="font-size:1.4em; font-weight:700; color: #ffcc00;">
+                            {{ draft_count | default(0) }}
+                        </div>
+                        <small style="color:#aaa;">Drafts</small>
+                    </div>
+                    <div style="text-align:center;">
+                        <div style="font-size:1.4em; font-weight:700; color: #00bcd4;">
+                            {{ scheduled_count | default(0) }}
+                        </div>
+                        <small style="color:#aaa;">Scheduled</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ⭐ Trending posts section removed completely -->
+
+    <!-- USER + SYSTEM SETTINGS -->
+    <h3 style="margin-top:40px;">User & System Management</h3>
+    <div class="button-group" style="margin-bottom:18px;">
+        <a href="{{ url_for('profile') }}" class="button primary">⚙️ View Profile</a>
+        {% if is_admin %}
+            <a href="{{ url_for('role_management') }}" class="button button-secondary">
+                👥 Role Management
+            </a>
+        {% endif %}
+    </div>
+
+    <!-- SOCIAL ACCOUNT MANAGEMENT -->
+    <h3 style="margin-top:28px;">Social Account Management (US-200 Series)</h3>
+    <div class="button-group" style="margin-bottom:18px;">
+        <a href="{{ url_for('connect_account') }}" class="button primary">🔗 Connect Account</a>
+        <a href="{{ url_for('view_connected_accounts') }}" class="button primary">📂 View Connected Accounts</a>
+        <a href="{{ url_for('multi_account_linking') }}" class="button primary">🧩 Multi-Account Linking</a>
+    </div>
+
+    <div class="card" style="padding:12px; margin-top:8px;">
+        <strong>Navigation Tip:</strong>
+        All content actions (Create, Schedule, Publish) are available from the
+        <strong>Drafts</strong>, <strong>Schedule</strong>, and <strong>Published</strong> links in the top navbar.
+    </div>
+
+{% endblock %}
